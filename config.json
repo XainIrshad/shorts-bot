@@ -1,0 +1,27 @@
+{
+  "language": "English",
+  "shorts_per_run": 1,
+  "target_words": [95, 125],
+  "max_seconds": 58,
+  "privacy_status": "public",
+  "category_id": "24",
+  "gemini_model": "gemini-2.5-flash",
+  "similarity_threshold": 0.32,
+  "max_story_attempts": 5,
+  "voices": [
+    "en-US-AndrewNeural",
+    "en-US-ChristopherNeural",
+    "en-US-GuyNeural",
+    "en-US-BrianNeural",
+    "en-GB-RyanNeural",
+    "en-US-AriaNeural",
+    "en-US-EmmaNeural",
+    "en-GB-SoniaNeural",
+    "en-AU-WilliamNeural"
+  ],
+  "voice_rate": "+8%",
+  "music_volume": 0.12,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920
+}
