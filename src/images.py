@@ -67,7 +67,12 @@ def get_images(story: dict, style: str, out: Path, w: int, h: int, offline: bool
     paths, good = [], []
     for i, scene in enumerate(story["scenes"]):
         p = out / f"scene_{i:02d}.jpg"
-        prompt = (f"{scene['image_prompt']}. Main character: {look}. Location: {place}. {style}. "
+        # the shot's own subject comes first; the character is only described if the shot is about them
+        ip = scene["image_prompt"]
+        who = f" The person looks like: {look}." if look and any(
+            w in ip.lower() for w in ("character", "narrator", "he ", "she ", "man", "woman", "guard", "person",
+                                      "worker", "face", "his ", "her ")) else ""
+        prompt = (f"{ip}.{who} Setting: {place}. {style}. "
                   "vertical 9:16 composition, no text, no watermark, no gore")
         data = None
         if not offline:

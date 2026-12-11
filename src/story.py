@@ -32,7 +32,11 @@ IMAGE PROMPT RULES
 - Scene 1's image must be the most striking, unsettling frame (it is the thumbnail moment).
 - Describe ONE clear shot: subject, action, location, light source, camera angle (low angle, over-the-
   shoulder, through a doorway, CCTV view, close-up).
-- Keep the same location and the same main character look in every prompt (repeat it).
+- VARY THE SHOTS like a horror film editor. At most 3 scenes may show the main character's face.
+  The others must be: the object or clue being described (close-up), the empty room or hallway,
+  a point-of-view shot, a CCTV or phone-screen view, hands, a doorway, a reflection, a silhouette.
+- Start each prompt with the SUBJECT OF THAT SHOT (e.g. "Close-up of a cold mug of tea on a mixing desk").
+- When the main character appears, describe them the same way each time (an adult, never a child).
 - Show threats only partly: silhouettes, shadows, a shape at the end of a hallway, eyes in the dark,
   a hand on a doorframe. Never gore. Never text, signs or words in the image.
 
@@ -43,7 +47,7 @@ Return ONLY JSON:
 {{
   "title": "curiosity-gap title, max 50 characters, no spoilers, no hashtags",
   "premise": "one sentence: the plot and the twist",
-  "character_look": "short visual description of the main character",
+  "character_look": "short visual description of the adult main character",
   "location_look": "short visual description of the location",
   "scenes": [{{"text": "narration", "image_prompt": "visual"}}],
   "description": "1-2 creepy teaser sentences, no spoilers",
