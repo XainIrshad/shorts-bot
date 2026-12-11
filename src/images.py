@@ -10,9 +10,14 @@ from PIL import Image, ImageDraw, ImageFilter
 
 
 def _pollinations(prompt: str, w: int, h: int, seed: int) -> bytes:
-    url = f"https://image.pollinations.ai/prompt/{quote(prompt)}"
-    r = requests.get(url, params={"width": w, "height": h, "seed": seed, "nologo": "true",
-                                  "model": "flux", "enhance": "false"}, timeout=180)
+    key = os.environ.get("POLLINATIONS_API_KEY")
+    params = {"width": w, "height": h, "seed": seed, "model": "flux"}
+    if key:  # free account key from enter.pollinations.ai: no queue, no watermark
+        url = f"https://gen.pollinations.ai/image/{quote(prompt)}"
+        params.update({"key": key, "nologo": "true"})
+    else:   # anonymous: about 1 picture per 15 seconds
+        url = f"https://image.pollinations.ai/prompt/{quote(prompt)}"
+    r = requests.get(url, params=params, timeout=180)
     r.raise_for_status()
     if not r.headers.get("content-type", "").startswith("image") or len(r.content) < 20_000:
         raise ValueError("not a real image")
@@ -58,19 +63,23 @@ def _fit(path: Path, w: int, h: int) -> None:
 def get_images(story: dict, style: str, out: Path, w: int, h: int, offline: bool = False) -> list[Path]:
     base_seed = random.randint(1, 10**6)
     look = story.get("character_look", "")
-    paths = []
+    paths, good = [], []
     for i, scene in enumerate(story["scenes"]):
         p = out / f"scene_{i:02d}.jpg"
         prompt = f"{scene['image_prompt']}. Main character: {look}. {style}. vertical composition, no text"
         data = None
         if not offline:
-            for attempt in range(3):
+            anon = not os.environ.get("POLLINATIONS_API_KEY")
+            for attempt in range(4):
+                if anon:
+                    time.sleep(16 + 15 * attempt)
                 try:
                     data = _pollinations(prompt, w, h, base_seed + i)
                     break
                 except Exception as e:
-                    print(f"  pollinations failed scene {i} ({e}), retrying")
-                    time.sleep(5 * (attempt + 1))
+                    print(f"  pollinations failed scene {i}: {str(e)[:60]}")
+                    if not anon:
+                        time.sleep(5 * (attempt + 1))
             if data is None:
                 try:
                     data = _pexels(" ".join(scene["image_prompt"].split()[:6]))
@@ -79,7 +88,18 @@ def get_images(story: dict, style: str, out: Path, w: int, h: int, offline: bool
         if data:
             p.write_bytes(data)
             _fit(p, w, h)
-        else:
-            placeholder(p, w, h, base_seed + i)
-        paths.append(p)
+            good.append(p)
+        paths.append(p if data else None)
+    # scenes that still failed reuse a good picture from this story (mirrored), else a gradient
+    for i, p in enumerate(paths):
+        if p is None:
+            p = out / f"scene_{i:02d}.jpg"
+            if good:
+                src = good[i % len(good)]
+                Image.open(src).transpose(Image.FLIP_LEFT_RIGHT).save(p, quality=92)
+                print(f"  scene {i}: reused {src.name}")
+            else:
+                placeholder(p, w, h, base_seed + i)
+                print(f"  scene {i}: gradient placeholder")
+            paths[i] = p
     return paths

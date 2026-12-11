@@ -45,6 +45,7 @@ In the repo, open **Settings → Secrets and variables → Actions → New repos
 | `YT_CLIENT_ID` | from step 2 |
 | `YT_CLIENT_SECRET` | from step 2 |
 | `YT_REFRESH_TOKEN` | from step 2 |
+| `POLLINATIONS_API_KEY` | recommended: free key from enter.pollinations.ai (faster, better pictures) |
 | `PEXELS_API_KEY` | optional backup for images (free at pexels.com/api) |
 
 ### 4. Test it
