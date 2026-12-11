@@ -1,7 +1,10 @@
 {
   "language": "English",
   "shorts_per_run": 1,
-  "target_words": [95, 125],
+  "target_words": [
+    85,
+    115
+  ],
   "max_seconds": 58,
   "privacy_status": "public",
   "category_id": "24",
@@ -9,19 +12,21 @@
   "similarity_threshold": 0.32,
   "max_story_attempts": 5,
   "voices": [
-    "en-US-AndrewNeural",
     "en-US-ChristopherNeural",
     "en-US-GuyNeural",
-    "en-US-BrianNeural",
     "en-GB-RyanNeural",
-    "en-US-AriaNeural",
-    "en-US-EmmaNeural",
-    "en-GB-SoniaNeural",
-    "en-AU-WilliamNeural"
+    "en-US-AndrewNeural",
+    "en-US-BrianNeural"
   ],
-  "voice_rate": "+8%",
-  "music_volume": 0.12,
+  "voice_rate": "-4%",
+  "music_volume": 0.1,
   "fps": 30,
   "width": 1080,
-  "height": 1920
+  "height": 1920,
+  "niche": "creepy stories",
+  "voice_pitch": "-6Hz",
+  "visual_style": "dark cinematic horror film still, 35mm photo, low-key lighting, deep shadows, cold desaturated teal and black tones, subtle fog, unsettling atmosphere, photorealistic, high detail",
+  "horror_look": true,
+  "ambience": true,
+  "ambience_volume": 0.32
 }

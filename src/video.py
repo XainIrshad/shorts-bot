@@ -29,13 +29,15 @@ def scene_durations(story: dict, words: list[dict], total: float) -> list[float]
 
 
 def render(images: list[Path], durs: list[float], voice: Path, ass: Path, out: Path,
-           cfg: dict, music_dir: Path) -> Path:
+           cfg: dict, music_dir: Path, bed: Path | None = None) -> Path:
     w, h, fps = cfg["width"], cfg["height"], cfg["fps"]
     n = len(images)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-stats"]
     for img in images:
         cmd += ["-i", str(img.resolve())]
     cmd += ["-i", str(voice.resolve())]
+    if bed:
+        cmd += ["-i", str(bed.resolve())]
     music = sorted(p for p in music_dir.glob("*") if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"})
     if music:
         cmd += ["-stream_loop", "-1", "-i", str(random.choice(music).resolve())]
@@ -56,11 +58,21 @@ def render(images: list[Path], durs: list[float], voice: Path, ass: Path, out: P
         parts.append(f"[{last}][v{i}]xfade=transition=fade:duration={FADE}:offset={offset:.3f}[x{i}]")
         last = f"x{i}"
     total = sum(durs)
-    parts.append(f"[{last}]ass={ass.name},fade=t=out:st={total - 0.5:.3f}:d=0.5[vout]")
+    look = ("eq=contrast=1.12:saturation=0.72:brightness='-0.045+0.018*sin(11*t)*sin(5.3*t)':eval=frame,"
+            "vignette=angle=PI/4.2,noise=alls=9:allf=t,") if cfg.get("horror_look", True) else ""
+    parts.append(f"[{last}]{look}ass={ass.name},fade=t=in:d=0.25,fade=t=out:st={total - 0.5:.3f}:d=0.5[vout]")
     a = n
+    layers, idx = [f"[{a}:a]"], a + 1
+    if bed:
+        parts.append(f"[{idx}:a]volume={cfg.get('ambience_volume', 0.32)}[bed]")
+        layers.append("[bed]")
+        idx += 1
     if music:
-        parts.append(f"[{a + 1}:a]volume={cfg['music_volume']}[m];[{a}:a][m]amix=inputs=2:duration=first:"
-                     f"dropout_transition=0:normalize=0,apad=pad_dur=0.6[aout]")
+        parts.append(f"[{idx}:a]volume={cfg['music_volume']}[m]")
+        layers.append("[m]")
+    if len(layers) > 1:
+        parts.append("".join(layers) + f"amix=inputs={len(layers)}:duration=first:dropout_transition=0:"
+                     "normalize=0,alimiter=limit=0.95,apad=pad_dur=0.6[aout]")
     else:
         parts.append(f"[{a}:a]apad=pad_dur=0.6[aout]")
 

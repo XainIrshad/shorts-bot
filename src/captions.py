@@ -44,7 +44,7 @@ def build(words: list[dict], path: Path, w: int, h: int, per_line: int = 3) -> N
             if end <= start:
                 continue
             text = " ".join(
-                ("{\\c&H00E6FF&\\fscx110\\fscy110}" + _clean(x["word"]) + "{\\r}") if j == i else _clean(x["word"])
+                ("{\\c&H2B2BE8&\\fscx112\\fscy112}" + _clean(x["word"]) + "{\\r}") if j == i else _clean(x["word"])
                 for j, x in enumerate(g)
             )
             lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{text}")

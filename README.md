@@ -1,14 +1,14 @@
-# Shorts Bot: free, automatic AI story Shorts
+# Shorts Bot: free, automatic CREEPY story Shorts
 
 Every day GitHub runs this bot on its own servers. Each run it:
 
-1. **Writes a new mini story** in English with Gemini (free tier), or Pollinations if Gemini fails. It picks a
+1. **Writes a new creepy story** (confession, rules-horror, found-message or second-person format) in English with Gemini (free tier), or Pollinations if Gemini fails. It picks a
    random genre, setting, character, twist and tone (millions of combinations) and checks the story against
    every earlier one, so plots, twists and titles are never repeated.
 2. **Records the narration** with free Microsoft neural voices (edge-tts). A different voice is picked each time.
 3. **Makes one AI picture per scene** with Pollinations (free), using one art style per story and the same
    character in every scene. If that fails it uses Pexels.
-4. **Builds the video**: 1080×1920, slow zoom and pan, crossfades, bold word-by-word captions and optional music.
+4. **Builds the video**: 1080×1920, slow zoom and pan, crossfades, film grain, vignette and flicker, red word-by-word captions, and a self-made horror soundscape (drone, heartbeat, silence, then a boom on the twist line). The soundscape is copyright-free.
 5. **Uploads it to YouTube** as a Short with title, description, tags and the AI-content label.
 
 Cost: **$0**.

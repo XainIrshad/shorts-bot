@@ -13,29 +13,32 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import captions, history, images, seeds, story as story_mod, uploader, video, voice  # noqa: E402
+import captions, history, images, seeds, soundscape, story as story_mod, uploader, video, voice  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
 SAMPLE = {
-    "title": "The Lighthouse Kept Ringing",
-    "premise": "A keeper answers a phone that shouldn't work and saves a ship from 1952.",
-    "character_look": "old man with a grey beard and a yellow raincoat",
-    "description": "A phone rings in a lighthouse that has had no line for 70 years.",
-    "tags": ["story", "mystery", "lighthouse"],
+    "title": "The Night Shift Has One Extra Rule",
+    "premise": "A night guard follows the mall's rules until he finds a rule written in his own handwriting.",
+    "character_look": "young security guard in a navy uniform with a flashlight",
+    "location_look": "empty shopping mall at night, dim emergency lights, closed shutters",
+    "description": "Rule four was never on the list.",
+    "tags": ["scary stories", "horror shorts", "creepy"],
     "scenes": [
-        {"text": "The phone in the lighthouse hadn't been connected since 1952. Tonight, it rang.",
-         "image_prompt": "old rotary phone glowing in a dark lighthouse"},
-        {"text": "Elias stared at it. Rain hammered the glass. He picked it up anyway.",
-         "image_prompt": "old keeper holding a phone, storm outside"},
-        {"text": "A young voice screamed: the light is out, we're going to hit the rocks!",
-         "image_prompt": "ship in a storm near rocks at night"},
-        {"text": "Elias looked up. The lamp above him was burning bright. Then he understood.",
-         "image_prompt": "lighthouse lamp shining through storm"},
-        {"text": "He climbed the stairs and swung the beam toward the old shipping lane, just in case.",
-         "image_prompt": "keeper turning a giant lighthouse lens"},
-        {"text": "The next morning he found the logbook from 1952. One entry: ship saved, strange light at midnight.",
-         "image_prompt": "old logbook open on a wooden desk, morning light"},
+        {"text": "Rule one of the mall night shift: never look at the mannequins after 3 AM.",
+         "image_prompt": "row of mannequins in a dark store window, one head slightly turned"},
+        {"text": "Rule two: if the music starts playing, stay inside the security booth.",
+         "image_prompt": "security booth glowing in an empty mall corridor"},
+        {"text": "Rule three: the cleaner leaves at two. If you see him after two, do not wave.",
+         "image_prompt": "silhouette of a man with a mop at the far end of a hallway"},
+        {"text": "Tonight the music started. I stayed in the booth, like the rules said.",
+         "image_prompt": "guard sitting tense in the booth, monitors glowing"},
+        {"text": "On camera four, the cleaner was waving at me. It was 3:12.",
+         "image_prompt": "CCTV screen showing a figure waving at the camera"},
+        {"text": "I opened the rule book to check. There was a fourth rule now.",
+         "image_prompt": "close-up of an old rule book under a flashlight"},
+        {"text": "It was in my handwriting. It said: wave back.",
+         "image_prompt": "hand holding a flashlight over handwritten words, shadows behind"},
     ],
 }
 
@@ -55,7 +58,7 @@ def make_story(cfg: dict, data: dict, offline: bool) -> tuple[dict, dict]:
         seed = seeds.pick()
         while seeds.key(seed) in used:
             seed = seeds.pick()
-        print(f"[story] attempt {attempt + 1}: {seed['genre']} / {seed['setting']} / {seed['protagonist']}")
+        print(f"[story] attempt {attempt + 1}: {seed['format']} / {seed['setting']} / {seed['fear']}")
         try:
             s = story_mod.write_story(seed, cfg, data["stories"])
         except Exception as e:
@@ -83,20 +86,26 @@ def make_short(cfg: dict, data: dict, offline: bool, do_upload: bool) -> dict:
     else:
         v = random.choice(cfg["voices"])
         print(f"[voice] {v}")
-        words, total = voice.narrate(s["narration"], v, cfg["voice_rate"], mp3)
+        pitch = cfg.get("voice_pitch", "+0Hz")
+        words, total = voice.narrate(s["narration"], v, cfg["voice_rate"], mp3, pitch)
         if total > cfg["max_seconds"]:
             print(f"  {total:.1f}s is too long, speeding up")
-            words, total = voice.narrate(s["narration"], v, "+22%", mp3)
+            words, total = voice.narrate(s["narration"], v, "+12%", mp3, pitch)
         if total > cfg["max_seconds"]:
             raise RuntimeError(f"Narration still {total:.1f}s, over the limit")
     print(f"[voice] {total:.1f}s")
 
     captions.build(words, out / "captions.ass", cfg["width"], cfg["height"])
     print("[images] generating...")
-    pics = images.get_images(s, seed["visual_style"], out, cfg["width"], cfg["height"], offline)
+    pics = images.get_images(s, cfg["visual_style"], out, cfg["width"], cfg["height"], offline)
     durs = video.scene_durations(s, words, total)
+    bed = None
+    if cfg.get("ambience", True):
+        final_at = soundscape.final_line_start(s["narration"], words)
+        bed = soundscape.build(out / "ambience.wav", total + 0.6, final_at)
+        print(f"[sound] horror ambience built, twist hit at {final_at:.1f}s")
     print("[video] rendering...")
-    mp4 = video.render(pics, durs, mp3, out / "captions.ass", out / "short.mp4", cfg, ROOT / "assets" / "music")
+    mp4 = video.render(pics, durs, mp3, out / "captions.ass", out / "short.mp4", cfg, ROOT / "assets" / "music", bed)
 
     video_id = None
     if do_upload and not offline:

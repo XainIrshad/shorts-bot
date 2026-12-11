@@ -6,35 +6,48 @@ import time
 
 import requests
 
-PROMPT = """You are a top YouTube Shorts storyteller. Write ONE original, gripping mini story in {language}.
+PROMPT = """You write viral CREEPY story YouTube Shorts in {language}. Original fiction only.
 
-Story ingredients (use them creatively, don't list them):
-- Genre: {genre}
+FORMAT: {format_desc}
+INGREDIENTS (use creatively, never list them):
 - Setting: {setting}
-- Main character: {protagonist}
-- Twist idea: {twist}
-- Tone: {tone}
+- The fear: {fear}
+- Ending idea: {ending}
 
-Rules:
-- Narration is {min_words}-{max_words} words total, read aloud in under 55 seconds.
-- Sentence 1 is a scroll-stopping HOOK (a strange fact, a question, or a shocking moment). No "Once upon a time".
-- Short, punchy, spoken-style sentences. Build tension, then a satisfying twist in the last 2 sentences.
-- Fully original: no famous stories, no real living people, no copyrighted characters.
-- Family-friendly: no gore, no explicit content.
-- Split narration into 5-7 scenes. Each scene has its narration text and an image prompt.
-- Image prompts: describe ONE clear visual (subject, action, setting, lighting, camera angle). Repeat the
-  main character's look in every prompt so they stay consistent. No text or words in images.
-- Must be clearly different from these previous stories (do not reuse their plots, twists or titles):
+WRITING RULES
+- Narration is {min_words}-{max_words} words (35-45 seconds read slowly). Every word earns its place.
+- Line 1 is the HOOK, at most 12 words: name the place, the time or the problem, and make it feel wrong
+  immediately. Examples of the energy: "My neighbor waves at me every night at 3 AM." /
+  "Rule one of the night shift: never answer the lobby phone."
+- Never open with "Once upon a time", "This is a true story" or a question about the viewer's opinion.
+- Short, spoken, present-feeling sentences. Concrete sensory details (a sound, a smell, a number).
+- Build dread with escalating evidence. Do NOT explain the monster; missing information is scarier.
+- The LAST sentence is the gut-punch: at most 10 words, it reframes everything. Ideally it echoes
+  line 1 so the Short loops when it replays.
+- Creepy, not gory: no blood, wounds, death descriptions, self-harm, abuse or real crimes. No real people,
+  brands or places. Advertiser-friendly.
+- Split into 7-9 scenes. Each scene = 1-2 sentences of narration + one image prompt.
+
+IMAGE PROMPT RULES
+- Scene 1's image must be the most striking, unsettling frame (it is the thumbnail moment).
+- Describe ONE clear shot: subject, action, location, light source, camera angle (low angle, over-the-
+  shoulder, through a doorway, CCTV view, close-up).
+- Keep the same location and the same main character look in every prompt (repeat it).
+- Show threats only partly: silhouettes, shadows, a shape at the end of a hallway, eyes in the dark,
+  a hand on a doorframe. Never gore. Never text, signs or words in the image.
+
+Must be clearly different from these earlier stories (no reused plots, twists or titles):
 {avoid}
 
-Return ONLY JSON in this exact shape:
+Return ONLY JSON:
 {{
-  "title": "catchy title under 60 characters, no hashtags",
-  "premise": "one-sentence summary of the plot and twist",
+  "title": "curiosity-gap title, max 50 characters, no spoilers, no hashtags",
+  "premise": "one sentence: the plot and the twist",
   "character_look": "short visual description of the main character",
-  "scenes": [{{"text": "narration for this scene", "image_prompt": "visual description"}}],
-  "description": "2-3 sentence YouTube description that teases without spoiling",
-  "tags": ["8-12 relevant tags"]
+  "location_look": "short visual description of the location",
+  "scenes": [{{"text": "narration", "image_prompt": "visual"}}],
+  "description": "1-2 creepy teaser sentences, no spoilers",
+  "tags": ["8-12 tags such as scary stories, horror shorts, creepy"]
 }}"""
 
 
@@ -68,7 +81,7 @@ def _parse(raw: str) -> dict:
     m = re.search(r"\{.*\}", raw, re.S)
     data = json.loads(m.group(0) if m else raw)
     scenes = [s for s in data["scenes"] if s.get("text", "").strip()]
-    if not 3 <= len(scenes) <= 9:
+    if not 4 <= len(scenes) <= 10:
         raise ValueError(f"bad scene count {len(scenes)}")
     data["scenes"] = scenes
     data["narration"] = " ".join(s["text"].strip() for s in scenes)
@@ -81,7 +94,7 @@ def write_story(seed: dict, cfg: dict, previous: list[dict]) -> dict:
     avoid = "\n".join(f"  - {s['title']}: {s['premise']}" for s in previous[-40:]) or "  (none yet)"
     prompt = PROMPT.format(
         language=cfg["language"], min_words=cfg["target_words"][0], max_words=cfg["target_words"][1],
-        avoid=avoid, **{k: seed[k] for k in ("genre", "setting", "protagonist", "twist", "tone")},
+        avoid=avoid, **{k: seed[k] for k in ("format_desc", "setting", "fear", "ending")},
     )
     errors = []
     for name, fn in (("gemini", lambda: _gemini(prompt, cfg["gemini_model"])),

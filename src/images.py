@@ -39,8 +39,8 @@ def _pexels(query: str) -> bytes:
 
 def placeholder(path: Path, w: int, h: int, seed: int) -> None:
     rng = random.Random(seed)
-    c1 = tuple(rng.randint(10, 80) for _ in range(3))
-    c2 = tuple(rng.randint(60, 160) for _ in range(3))
+    c1 = tuple(rng.randint(2, 18) for _ in range(3))
+    c2 = tuple(rng.randint(20, 55) for _ in range(3))
     img = Image.new("RGB", (w, h))
     d = ImageDraw.Draw(img)
     for y in range(h):
@@ -63,10 +63,12 @@ def _fit(path: Path, w: int, h: int) -> None:
 def get_images(story: dict, style: str, out: Path, w: int, h: int, offline: bool = False) -> list[Path]:
     base_seed = random.randint(1, 10**6)
     look = story.get("character_look", "")
+    place = story.get("location_look", "")
     paths, good = [], []
     for i, scene in enumerate(story["scenes"]):
         p = out / f"scene_{i:02d}.jpg"
-        prompt = f"{scene['image_prompt']}. Main character: {look}. {style}. vertical composition, no text"
+        prompt = (f"{scene['image_prompt']}. Main character: {look}. Location: {place}. {style}. "
+                  "vertical 9:16 composition, no text, no watermark, no gore")
         data = None
         if not offline:
             anon = not os.environ.get("POLLINATIONS_API_KEY")

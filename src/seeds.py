@@ -1,77 +1,75 @@
-"""Random story ingredients. Each run combines one item from every list,
-so the AI is pushed toward a different story every time (millions of combos)."""
+"""Creepy-story ingredients. Each run combines one item from every list, so every story is different,
+while the FORMAT and LOOK stay steady (a recognisable channel, not random content)."""
 import random
 
-GENRES = [
-    "mystery", "sci-fi", "folklore legend", "psychological thriller", "wholesome drama",
-    "light horror", "historical oddity", "survival", "heist", "time travel",
-    "dark comedy", "fable with a moral", "detective", "urban legend", "fantasy",
-    "revenge story", "romance with a twist", "ghost story", "con-artist tale", "space adventure",
-    "true-crime style fiction", "post-apocalyptic", "fairy tale retold", "medical mystery",
-]
+FORMATS = {
+    "confession": (
+        "First-person confession ('I...'). An ordinary place, one small detail that is wrong, evidence that "
+        "escalates, one chilling realization, and an ending that stays unresolved."
+    ),
+    "rules": (
+        "Rules horror. The narrator reads the strange rules of a job or place ('Rule one: ...'). Give 3-4 short "
+        "rules, then what happened the night one was broken. The last line reveals a rule that was missing, or "
+        "one that contradicts another."
+    ),
+    "found_message": (
+        "Found message. The narrator finds voicemails, texts, a diary, a tape or a note and reads them out. "
+        "Each one is more wrong than the last, and the final one is impossible (dated tomorrow, in the "
+        "narrator's own handwriting, sent from their own phone)."
+    ),
+    "second_person": (
+        "Second person ('You wake up at 3:07 AM...'). Put the viewer inside the scene. The ending implicates "
+        "the viewer right now, wherever they are watching."
+    ),
+}
 
 SETTINGS = [
-    "a lighthouse on a stormy island", "a 24-hour laundromat at 3 AM", "an Arctic research station",
-    "a night market in Bangkok", "a forgotten subway platform", "a desert gas station",
-    "a cruise ship in fog", "a small-town pawn shop", "a mountain monastery", "a high-rise elevator",
-    "a Victorian orphanage", "a Mars colony greenhouse", "an abandoned amusement park",
-    "a busy hospital night shift", "a fishing village in Norway", "a 1920s jazz club",
-    "a self-driving taxi", "a library that never closes", "a royal court in ancient Persia",
-    "a lonely farmhouse in Kansas", "a deep-sea submarine", "a school bus on a snowy road",
-    "a Tokyo capsule hotel", "a carnival fortune-teller's tent", "a courtroom during a blackout",
-    "a vintage train crossing Siberia", "a wedding where nobody knows the groom",
-    "a pet shop after closing time", "an airport stuck in a storm", "a pirate ship in 1715",
+    "a 24-hour laundromat at 3 AM", "a night-shift security booth at an empty mall", "a small-town motel",
+    "a lighthouse keeper's cottage", "a ski lodge closed for the season", "a hospital's basement records room",
+    "a rural gas station on the night shift", "a new apartment with an extra door", "grandmother's old farmhouse",
+    "a babysitting job in a huge glass house", "a long-haul truck stop", "a forest ranger fire tower",
+    "an overnight train with one other passenger", "a quiet suburban street where every house looks the same",
+    "a parking garage that has one floor too many", "a dental office after hours", "a library's closed wing",
+    "a summer camp in winter", "an elevator that stops at a floor with no button", "a lake cabin with no signal",
+    "a hotel where the hallway is longer at night", "a drive-thru window at 4 AM", "a radio station's late show",
+    "a church bell tower", "a ferry crossing in fog", "a self-storage unit facility", "a wax museum at closing",
+    "a call center's night shift", "a snowed-in roadside diner", "a house-sitting job with one locked room",
 ]
 
-PROTAGONISTS = [
-    "a retired clockmaker", "a teenage delivery rider", "a blind piano tuner", "a night-shift nurse",
-    "a failed magician", "a stray dog", "a lonely astronaut", "a grandmother with a secret",
-    "a twin who lost her sister", "a con man on his last job", "a shy librarian",
-    "a truck driver with insomnia", "a 9-year-old genius", "an old fisherman",
-    "a security guard", "a famous chef who lost his taste", "a mail carrier",
-    "a soldier coming home", "a street painter", "an AI assistant", "a janitor at a museum",
-    "a wedding photographer", "a locksmith", "a beekeeper", "a ghost who doesn't know it's dead",
+FEARS = [
+    "something mimicking a loved one's voice", "being watched through a window", "a reflection that is late",
+    "a family member who isn't quite right", "missing time", "a knock that keeps a strange count",
+    "footprints that only lead inside", "a photo that changes", "someone who looks exactly like the narrator",
+    "a neighbor who never blinks", "a sound coming from inside the walls", "a door that should not exist",
+    "a stranger who knows the narrator's name", "a phone call from their own number",
+    "the smell of someone who died years ago", "a figure that gets closer each night",
+    "everyone else freezing in place", "a child's drawing that predicts the future",
+    "the radio describing the narrator's room", "a guest who never leaves the security footage",
 ]
 
-TWISTS = [
-    "the narrator was the culprit all along", "the villain turns out to be protecting someone",
-    "it was all happening decades in the past", "the hero was the one being hunted",
-    "a tiny overlooked detail from the start solves everything", "the 'monster' is misunderstood",
-    "the reward was a trap", "two strangers turn out to be connected", "the ending loops to the beginning",
-    "the victim planned everything", "the kindest act has an unexpected payoff",
-    "the truth is the opposite of what the hook suggested", "an animal saw what humans missed",
-    "a message arrives too late — or exactly on time", "the 'ghost' is very much alive",
-    "a simple object was the key all along", "the hero chooses to lose on purpose",
-]
-
-TONES = [
-    "eerie and tense", "heartwarming", "bittersweet", "shocking", "funny and clever",
-    "inspiring", "creepy", "suspenseful", "emotional", "mind-bending",
-]
-
-VISUAL_STYLES = [
-    "cinematic photorealistic film still, dramatic lighting, shallow depth of field",
-    "moody digital painting, rich colors, volumetric light",
-    "dark atmospheric concept art, high detail",
-    "Pixar-style 3D render, soft lighting, expressive",
-    "anime key visual, detailed background, vivid colors",
-    "vintage 1970s film photo, grain, warm tones",
-    "noir style, high contrast, cinematic shadows",
-    "storybook watercolor illustration, soft textures",
+ENDINGS = [
+    "the final line recontextualizes the very first line",
+    "the threat was inside all along",
+    "the narrator realizes they are the one being described",
+    "a tiny detail planted early becomes terrifying",
+    "the help that arrives is the thing itself",
+    "the rule-breaker was not who we thought",
+    "it is happening again, right now",
+    "the 'safe' person was never real",
 ]
 
 
 def pick(rng: random.Random | None = None) -> dict:
     rng = rng or random.Random()
+    fmt = rng.choice(list(FORMATS))
     return {
-        "genre": rng.choice(GENRES),
+        "format": fmt,
+        "format_desc": FORMATS[fmt],
         "setting": rng.choice(SETTINGS),
-        "protagonist": rng.choice(PROTAGONISTS),
-        "twist": rng.choice(TWISTS),
-        "tone": rng.choice(TONES),
-        "visual_style": rng.choice(VISUAL_STYLES),
+        "fear": rng.choice(FEARS),
+        "ending": rng.choice(ENDINGS),
     }
 
 
 def key(seed: dict) -> str:
-    return "|".join(seed[k] for k in ("genre", "setting", "protagonist", "twist"))
+    return "|".join(seed[k] for k in ("format", "setting", "fear", "ending"))

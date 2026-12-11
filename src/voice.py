@@ -12,9 +12,9 @@ def duration(path: Path) -> float:
     return float(out.stdout.strip())
 
 
-async def _speak(text: str, voice: str, rate: str, mp3: Path) -> list[dict]:
+async def _speak(text: str, voice: str, rate: str, mp3: Path, pitch: str = "+0Hz") -> list[dict]:
     words = []
-    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     with open(mp3, "wb") as f:
         async for chunk in comm.stream():
             if chunk["type"] == "audio":
@@ -37,8 +37,8 @@ def estimate_words(text: str, total: float) -> list[dict]:
     return out
 
 
-def narrate(text: str, voice: str, rate: str, mp3: Path) -> tuple[list[dict], float]:
-    words = asyncio.run(_speak(text, voice, rate, mp3))
+def narrate(text: str, voice: str, rate: str, mp3: Path, pitch: str = "+0Hz") -> tuple[list[dict], float]:
+    words = asyncio.run(_speak(text, voice, rate, mp3, pitch))
     total = duration(mp3)
     if len(words) < len(text.split()) * 0.6:
         words = estimate_words(text, total)
