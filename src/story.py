@@ -55,7 +55,22 @@ Return ONLY JSON:
 }}"""
 
 
-def _gemini(prompt: str, model: str) -> str:
+def _gemini(prompt: str, models: list[str]) -> str:
+    """Tries each model in order; a 404 (retired / not enabled for this key) moves on to the next."""
+    last = None
+    for m in models:
+        try:
+            return _gemini_one(prompt, m)
+        except requests.HTTPError as e:
+            last = e
+            code = e.response.status_code if e.response is not None else 0
+            print(f"  gemini model {m} failed ({code}), trying next")
+            if code not in (400, 403, 404, 429, 500, 503):
+                raise
+    raise last or RuntimeError("no gemini model worked")
+
+
+def _gemini_one(prompt: str, model: str) -> str:
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY not set")
@@ -66,7 +81,8 @@ def _gemini(prompt: str, model: str) -> str:
     }
     r = requests.post(url, params={"key": key}, json=body, timeout=120)
     r.raise_for_status()
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    parts = r.json()["candidates"][0]["content"]["parts"]
+    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
 
 def _pollinations(prompt: str) -> str:
@@ -101,7 +117,7 @@ def write_story(seed: dict, cfg: dict, previous: list[dict]) -> dict:
         avoid=avoid, **{k: seed[k] for k in ("format_desc", "setting", "fear", "ending")},
     )
     errors = []
-    for name, fn in (("gemini", lambda: _gemini(prompt, cfg["gemini_model"])),
+    for name, fn in (("gemini", lambda: _gemini(prompt, cfg["gemini_models"])),
                      ("pollinations", lambda: _pollinations(prompt))):
         for attempt in range(2):
             try:

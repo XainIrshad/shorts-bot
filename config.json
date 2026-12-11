@@ -8,7 +8,6 @@
   "max_seconds": 58,
   "privacy_status": "public",
   "category_id": "24",
-  "gemini_model": "gemini-2.5-flash",
   "similarity_threshold": 0.32,
   "max_story_attempts": 5,
   "voices": [
@@ -28,5 +27,12 @@
   "visual_style": "dark cinematic horror film still, 35mm photo, low-key lighting, deep shadows, cold desaturated teal and black tones, subtle fog, unsettling atmosphere, photorealistic, high detail",
   "horror_look": true,
   "ambience": true,
-  "ambience_volume": 0.32
+  "ambience_volume": 0.32,
+  "gemini_models": [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-flash-latest",
+    "gemini-2.5-flash"
+  ]
 }
