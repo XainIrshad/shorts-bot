@@ -1,1 +1,12 @@
-{"stories": []}
+{
+  "stories": [
+    {
+      "date": "2026-12-11T00:30:17+00:00",
+      "title": "The Dog Who Saw the Dark",
+      "premise": "A stray dog at a storm-lashed lighthouse spots the hidden source of a mysterious signal before the island’s keeper can.",
+      "narration": "Every storm, the lighthouse flashed once from the wrong direction. The island keeper blamed the old lamp. The stray dog knew better. It growled at the black rocks below, where no one else looked. That night, the keeper climbed the tower to check the gears. The dog stayed outside, watching the sea. Then the beam blinked—though the lamp was dark. It sprinted down the cliff path, barking into the wind. The keeper followed and saw only waves. The dog stared at a narrow crack in the rock. A wave pulled back. Inside the crack, a trapped glass buoy flashed with every surge, mimicking the lighthouse signal. The keeper had searched the tower all night. The dog had seen what he missed: the light was coming from beneath the island.",
+      "seed_key": "urban legend|a lighthouse on a stormy island|a stray dog|an animal saw what humans missed",
+      "youtube_id": null
+    }
+  ]
+}
