@@ -47,6 +47,17 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50]
 
 
+def make_preview(mp4: Path, total: float) -> None:
+    """Saves a 4x2 sheet of frames to previews/latest.jpg so each run can be checked at a glance."""
+    import subprocess
+    prev = ROOT / "previews"
+    prev.mkdir(exist_ok=True)
+    fps = 8 / max(total, 1)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf",
+                    f"fps={fps:.4f},scale=270:-1,tile=4x2", "-frames:v", "1", "-q:v", "4",
+                    str(prev / "latest.jpg")], check=False)
+
+
 def make_story(cfg: dict, data: dict, offline: bool) -> tuple[dict, dict]:
     if offline:
         s = dict(SAMPLE)
@@ -107,6 +118,7 @@ def make_short(cfg: dict, data: dict, offline: bool, do_upload: bool) -> dict:
     print("[video] rendering...")
     mp4 = video.render(pics, durs, mp3, out / "captions.ass", out / "short.mp4", cfg, ROOT / "assets" / "music", bed)
 
+    make_preview(mp4, total)
     video_id = None
     if do_upload and not offline:
         if uploader.can_upload():
