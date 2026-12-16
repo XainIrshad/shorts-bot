@@ -111,6 +111,14 @@
       "narration": "Never stare into the dark glass at Ridgeview Lodge. Closed for the season, every mirror is wrapped tightly in heavy canvas. The winter log warned of a trespasser who kept uncovering them. In the ballroom, you find a sheet crumpled on the frozen floor. You step close and raise your hand to rehang the cloth. Your reflection doesn't move. Then, three seconds late, it raises its arm. It presses its palms against the inside of the glass, smiling. The trespasser wasn't breaking in; it was breaking out. Look down. Never stare into the dark glass at night.",
       "seed_key": "second_person|a ski lodge closed for the season|a reflection that is late|the rule-breaker was not who we thought",
       "youtube_id": "-l_Mhfp8wXk"
+    },
+    {
+      "date": "2026-12-16T19:07:53+00:00",
+      "title": "The Ferry With Only One Door",
+      "premise": "A passenger follows the strict rules of a midnight fog crossing to stay warm inside the cabin, only to realize the ferry itself is not what it seems.",
+      "narration": "Rule one of the fog crossing: stay inside the passenger cabin. Rule two: ignore the wet knocking beneath the floorboards. Rule three: this ferry has only one exit. At midnight, dense fog blinded the windows, and the heat died. Shivering, I noticed a second door behind the luggage rack—an iron hatch, radiating warmth. Desperate for heat, I turned the brass wheel and pulled it open. The hatch slammed shut behind me, locking me onto an open deck in pitch-black fog. Scratched into the frosted iron railing was the missing rule. Rule one: there was never a passenger cabin.",
+      "seed_key": "rules|a ferry crossing in fog|a door that should not exist|the final line recontextualizes the very first line",
+      "youtube_id": "veosDY_3aeI"
     }
   ]
 }
