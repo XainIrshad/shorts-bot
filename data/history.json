@@ -119,6 +119,14 @@
       "narration": "Rule one of the fog crossing: stay inside the passenger cabin. Rule two: ignore the wet knocking beneath the floorboards. Rule three: this ferry has only one exit. At midnight, dense fog blinded the windows, and the heat died. Shivering, I noticed a second door behind the luggage rack—an iron hatch, radiating warmth. Desperate for heat, I turned the brass wheel and pulled it open. The hatch slammed shut behind me, locking me onto an open deck in pitch-black fog. Scratched into the frosted iron railing was the missing rule. Rule one: there was never a passenger cabin.",
       "seed_key": "rules|a ferry crossing in fog|a door that should not exist|the final line recontextualizes the very first line",
       "youtube_id": "veosDY_3aeI"
+    },
+    {
+      "date": "2026-12-16T22:38:19+00:00",
+      "title": "Storage Unit 404",
+      "premise": "A man organizing a storage unit finds predictive drawings inside, ending with a final sketch sent from his own phone.",
+      "narration": "Unit 404 was supposed to be empty, but I found a box of crayons on the floor. The first drawing was a crayon sketch of me dropping my keys at midnight. The second drawing showed a tall shadow standing right behind my left shoulder. The third drawing predicted a cold hand touching the back of my neck. The fourth paper showed me running away down this exact concrete aisle. Then my phone buzzed with an incoming photo message dated tomorrow. It was a drawing of me, trapped inside Unit 404, drawn in my own handwriting. Unit 404 was supposed to be empty.",
+      "seed_key": "found_message|a self-storage unit facility|a child's drawing that predicts the future|the rule-breaker was not who we thought",
+      "youtube_id": "byx7g5L0RwM"
     }
   ]
 }
