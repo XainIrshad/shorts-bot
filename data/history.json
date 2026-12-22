@@ -207,6 +207,14 @@
       "narration": "I found four voicemails waiting at the empty dental clinic tonight. Dr. Miller’s first message said the radio was left on in Room Two. The next message warned that the radio only describes whoever is listening. Static hissed down the dark hallway. A presenter murmured: 'He just dropped his sponge.' The third voicemail played: 'If you hear your name, don't check clinic records.' My phone chimed with a text from my own number, timestamped tomorrow morning. The attachment was my own handwriting: 'Dr. Miller never existed.' Four voicemails are waiting at the empty dental clinic tonight.",
       "seed_key": "found_message|a dental office after hours|the radio describing the narrator's room|the 'safe' person was never real",
       "youtube_id": "nHv-STSe-0k"
+    },
+    {
+      "date": "2026-12-22T20:45:32+00:00",
+      "title": "Rule Four of the Night Shift",
+      "premise": "A lone call center worker follows mysterious wet footprints across the locked floor, only to discover the intruder never entered from outside.",
+      "narration": "Rule one of the night shift: always lock the doors. Rule two: never look down at the carpet. Rule three: if you hear wet steps in your aisle, keep typing. At 3 AM, I dropped my headset and looked down. Bare, sodden footprints were pressed into the fabric, stepping deeper into the floor. Every single print pointed inward; not one led back out. Terrified, I traced the wet strides backward to find where it entered. The tracks began directly beneath my desk. Rule four: the doors were locked to keep it in.",
+      "seed_key": "rules|a call center's night shift|footprints that only lead inside|the threat was inside all along",
+      "youtube_id": "jxQD9LLAblE"
     }
   ]
 }
