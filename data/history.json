@@ -255,6 +255,14 @@
       "narration": "You are babysitting alone in a dark glass house. At 11:00 PM, a wet thud echoes through the foyer. You switch on your flashlight and spot thick, muddy footprints on the polished marble. Every track leads deeper into the house, but the moonlit lawn outside is completely untouched. You follow the trail past seamless glass walls, smelling foul, damp river silt. The tracks lead upstairs into the nursery, where both children sleep silently in their cribs. The footprints circle the beds, then turn back toward the stairs—and straight to you. You freeze as fresh, dripping prints appear on the rug, stepping directly past your feet. Look down; the wet footprints just left the glass.",
       "seed_key": "second_person|a babysitting job in a huge glass house|footprints that only lead inside|the final line recontextualizes the very first line",
       "youtube_id": "TXdXyk4ItN8"
+    },
+    {
+      "date": "2026-12-25T20:26:25+00:00",
+      "title": "The Unlisted Floor Door",
+      "premise": "When an elevator stops at an unlisted level, a rider finds a door that should not exist and a live phone feed that reveals someone standing right behind them.",
+      "narration": "At 3 AM, your elevator stops at an unlisted floor. The doors slide open into a narrow, windowless hallway smelling of copper. You notice a faint blue glare bouncing off your screen onto your thumb. At the end of the bare hallway stands a thick iron door. A low electronic hum vibrates behind it, perfectly matching your phone screen. Your screen flickers, opening a live video feed of your exact hallway from behind. In the feed, the iron door swings wide, and a tall silhouette steps out. Look at your thumb—the screen light just turned red.",
+      "seed_key": "second_person|an elevator that stops at a floor with no button|a door that should not exist|a tiny detail planted early becomes terrifying",
+      "youtube_id": "5Vh8dUBKabA"
     }
   ]
 }
