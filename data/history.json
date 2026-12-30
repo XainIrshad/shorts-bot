@@ -311,6 +311,14 @@
       "narration": "Rule one at Vault Storage: never check Corridor B alone. Rule two: if you see your identical double, turn off your flashlight. Rule three: if he steps closer, call guard Paul on the walkie-talkie. At 3 AM, metallic scraping rang out from unit twenty-two. I aimed my light down Corridor B and stopped breathing. My duplicate was standing ten feet away, wearing my jacket. Panicking, I keyed the radio: \"Paul, he's moving toward me.\" Paul’s soothing voice replied: \"Stay still, I'm right behind you.\" Then I remembered rule four: Paul never existed.",
       "seed_key": "rules|a self-storage unit facility|someone who looks exactly like the narrator|the 'safe' person was never real",
       "youtube_id": "ULimPbvWUtc"
+    },
+    {
+      "date": "2026-12-30T21:04:53+00:00",
+      "title": "The Missing Hour at Metro Center",
+      "premise": "A mall security guard reviews CCTV footage of an hour that vanished from his shift, only to realize the frozen intruder on tape is him.",
+      "narration": "The mall clock jumped from 2:10 AM straight to 3:40 AM. You never fell asleep, yet an hour and a half is gone. Your coffee is ice-cold, and the paper logbook has fresh, jerky handwriting. The entry warns of an intruder frozen solid in the center court. You scrub back the CCTV feed to find where the footage cut out. The playback isn't static; it shows this booth, recorded from right behind your head. The figure on screen is you, paralyzed in the dark, clutching a tiny glowing screen. Look up from your screen. The clock just jumped.",
+      "seed_key": "second_person|a night-shift security booth at an empty mall|missing time|the narrator realizes they are the one being described",
+      "youtube_id": "wR0DLIbfu8o"
     }
   ]
 }
