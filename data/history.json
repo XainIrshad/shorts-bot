@@ -319,6 +319,14 @@
       "narration": "The mall clock jumped from 2:10 AM straight to 3:40 AM. You never fell asleep, yet an hour and a half is gone. Your coffee is ice-cold, and the paper logbook has fresh, jerky handwriting. The entry warns of an intruder frozen solid in the center court. You scrub back the CCTV feed to find where the footage cut out. The playback isn't static; it shows this booth, recorded from right behind your head. The figure on screen is you, paralyzed in the dark, clutching a tiny glowing screen. Look up from your screen. The clock just jumped.",
       "seed_key": "second_person|a night-shift security booth at an empty mall|missing time|the narrator realizes they are the one being described",
       "youtube_id": "wR0DLIbfu8o"
+    },
+    {
+      "date": "2026-12-31T16:38:03+00:00",
+      "title": "The Closed Wing Clock",
+      "premise": "An archivist working after hours in a restricted library wing loses four hours in a blink and calls security, only to discover the guard responding is the entity that stole the time.",
+      "narration": "Never enter the library's closed wing after midnight. You stepped past the velvet chain to file missing archives. A freezing draft hit, and your watch suddenly jumped four hours ahead. Four hours vanished in one blink, yet your hot coffee was still steaming. Panicking, you pressed the wall intercom to summon the security guard. Heavy boots echoed down the aisle, a flashlight beam cutting the shadow. The guard stepped into view, but his badge bore your full name. The help you called for is standing right behind you. Never enter the library's closed wing after midnight.",
+      "seed_key": "second_person|a library's closed wing|missing time|the help that arrives is the thing itself",
+      "youtube_id": "FSIcnJYZOy4"
     }
   ]
 }
